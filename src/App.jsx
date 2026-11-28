@@ -5,10 +5,12 @@ import Message from './components/Message.jsx'
 import StartScreen from './components/StartScreen.jsx'
 import Question from './components/Question.jsx'
 import Progress from './components/Progress.jsx'
+import FinishScreen from './components/FinishScreen.jsx'
+import Timer from './components/Timer.jsx'
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
-  const { questions, status, index, answer, points } = state
+  const { questions, status, index, answer, points, secondsLeft } = state
 
   useEffect(() => {
     let ignore = false
@@ -42,6 +44,7 @@ function App() {
         )}
         {status === 'active' && (
           <>
+            <Timer secondsLeft={secondsLeft} dispatch={dispatch} />
             <Progress
               index={index}
               total={questions.length}
@@ -51,9 +54,18 @@ function App() {
             <Question
               question={questions[index]}
               answer={answer}
+              isLast={index === questions.length - 1}
               dispatch={dispatch}
             />
           </>
+        )}
+        {status === 'finished' && (
+          <FinishScreen
+            points={points}
+            maxPoints={questions.length * 10}
+            timeUp={secondsLeft === 0}
+            dispatch={dispatch}
+          />
         )}
       </main>
     </div>

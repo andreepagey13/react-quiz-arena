@@ -10,8 +10,8 @@ a wrong prediction with a correct explanation of what really happened still earn
 P1: B.
 P2: B. Renaming the file wrong, the browser looks for what is written inside the code.
 P3: A. Actually C, the page went blank because it throws an error and its because the strat word isnt in the switch case inside the reducer.
-P4:
-P5:
+P4: A. The if statements run top to bottom and it stops at the first if == true.
+P5: B. Next appeared without focus and the Console showed a null error because React only draws the button after the click finishes.
 P6:
 P7:
 P8:
