@@ -9,7 +9,7 @@ a wrong prediction with a correct explanation of what really happened still earn
 
 P1: B.
 P2: B. Renaming the file wrong, the browser looks for what is written inside the code.
-P3:
+P3: A. Actually C, the page went blank because it throws an error and its because the strat word isnt in the switch case inside the reducer.
 P4:
 P5:
 P6:
